@@ -1,9 +1,9 @@
 {
   "auth": {
-    "user_pool_id": "ap-southeast-1_AP1GwCqyV",
+    "user_pool_id": "ap-southeast-1_BhooB1Baf",
     "aws_region": "ap-southeast-1",
-    "user_pool_client_id": "fhpv801u7epe4u2rgls7lki0p",
-    "identity_pool_id": "ap-southeast-1:7f0601e8-9be2-452c-8ad2-be0c60afc59c",
+    "user_pool_client_id": "252i1dnmmsbl1bo135nqbukerd",
+    "identity_pool_id": "ap-southeast-1:bc60d2a0-f4c1-4b4f-9fe1-15ef04b81dce",
     "mfa_methods": [],
     "standard_required_attributes": [
       "email"
@@ -26,7 +26,7 @@
     "unauthenticated_identities_enabled": true
   },
   "data": {
-    "url": "https://zcaihnspfjhnhgxyvarf5csfwy.appsync-api.ap-southeast-1.amazonaws.com/graphql",
+    "url": "https://r6byekdueffq7d2vglxdlduogy.appsync-api.ap-southeast-1.amazonaws.com/graphql",
     "aws_region": "ap-southeast-1",
     "default_authorization_type": "AMAZON_COGNITO_USER_POOLS",
     "authorization_types": [
@@ -142,11 +142,11 @@
   },
   "storage": {
     "aws_region": "ap-southeast-1",
-    "bucket_name": "amplify-amplifygen2workshop-sol-s-mybucket63468683-w8crbf2h5g7x",
+    "bucket_name": "amplify-amplifygen2workshop-sol-s-mybucket63468683-0qa1cxwi89qk",
     "buckets": [
       {
         "name": "myBucket",
-        "bucket_name": "amplify-amplifygen2workshop-sol-s-mybucket63468683-w8crbf2h5g7x",
+        "bucket_name": "amplify-amplifygen2workshop-sol-s-mybucket63468683-0qa1cxwi89qk",
         "aws_region": "ap-southeast-1",
         "paths": {
           "post-pictures/*": {

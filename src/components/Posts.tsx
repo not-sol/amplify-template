@@ -1,11 +1,8 @@
 import { useState, useEffect } from 'react';
 import { useAuthenticator } from '@aws-amplify/ui-react'
 import { generateClient } from 'aws-amplify/data'
-import { fetchAuthSession } from 'aws-amplify/auth';
-import { uploadData } from 'aws-amplify/storage'
 import { FileUploader, StorageImage } from '@aws-amplify/ui-react-storage';
-import { remove } from 'aws-amplify/storage';
-import { downloadData } from 'aws-amplify/storage';
+import { remove, downloadData } from 'aws-amplify/storage';
 
 import type { Schema } from '../../amplify/data/resource'
 
@@ -14,36 +11,19 @@ const client = generateClient<Schema>()
 export default function Posts() {
   const { user } = useAuthenticator();
 
-  const createPost = async () => {
-    const session = await fetchAuthSession();
-    const identityId = session.identityId;
+  const createPost = async (path: string) => {
+    const caption = window.prompt("Caption");
+    if (!caption) return;
 
-    const fileInput = document.createElement('input');
-    fileInput.type = 'file';
-    fileInput.accept = 'image/*';
+    const newPost = await client.models.Post.create({
+      caption,
+      email: user.signInDetails?.loginId,
+      userId: user.userId,
+      date: new Date().toLocaleString(),
+      imagePath: path,
+    })
 
-    fileInput.onchange = async (e) => {
-      const file = (e.target as HTMLInputElement).files?.[0];
-      if (!file) return
-
-      const path = `post-pictures/${identityId}/${Date.now()}-${file.name}`;
-      uploadData({ path, data: file });
-
-      const caption = window.prompt("Caption");
-      if (!caption) return;
-
-      const newPost = await client.models.Post.create({
-        caption,
-        email: user.signInDetails?.loginId,
-        userId: user.userId,
-        date: new Date().toLocaleString(),
-        imagePath: path,
-      })
-
-      console.log("Create Post Result: ", newPost)
-    };
-
-    fileInput.click();  // Automatically opens up file input modal
+    console.log("Create Post Result: ", newPost)
   }
 
 
@@ -118,12 +98,18 @@ export default function Posts() {
 
   return (
     <div className="posts-container">
-      <button onClick={createPost}>Add Post+</button>
+      <FileUploader
+        path={({ identityId }) => `post-pictures/${identityId}/${Date.now()}-`}
+        maxFileCount={1}
+        onUploadSuccess={({ key }) => key && createPost(key)}
+        acceptedFileTypes={['.jpg', '.gif', '.png']}
+        maxFileSize={5000000} // In bytes
+      />
       <div className='posts'>
         {posts.map(({ id, caption, email, date, userId, imagePath }) => (
           <div className="post" key={id}>
             {imagePath && (
-              <StorageImage alt={caption} path={imagePath} />
+              <StorageImage alt={caption ?? ""} path={imagePath} />
             )}
             <h1 className="caption">{caption}</h1>
             <p className="email">{email}</p>
@@ -133,7 +119,6 @@ export default function Posts() {
                 <button onClick={() => editPost(id)}>Edit</button>
                 <button onClick={() => imagePath && deletePost(id, imagePath)}>Remove</button>
               </div>}
-
             <button onClick={() => imagePath && downloadPost(imagePath)}>↓</button>
           </div>
         ))}
